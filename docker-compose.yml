@@ -1,0 +1,34 @@
+version: "3.8"
+services:
+  changedetection:
+    image: dgtlmoon/changedetection.io:latest
+    container_name: changedetection
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./datastore:/datastore
+    restart: unless-stopped
+    environment:
+      # --- SENDGRID SMTP SETTINGS ---
+      - EMAIL_SMTP_SERVER=smtp.sendgrid.net
+      - EMAIL_SMTP_PORT=587
+      - EMAIL_SMTP_USERNAME=${SENDGRID_USER}
+      - EMAIL_SMTP_PASSWORD=${SENDGRID_PASS}
+      - EMAIL_FROM_ADDRESS=${FROM_EMAIL}
+
+      # --- OPTIONAL SETTINGS ---
+      - PLAYWRIGHT_DRIVER_URL=ws://browserless:3000/
+      - USE_PLAYWRIGHT=true
+      - FETCH_BACKEND=playwright
+      - TIMEZONE=Asia/Kolkata
+    env_file:
+      - .env
+
+  browserless:
+    image: browserless/chrome:latest
+    container_name: browserless
+    shm_size: "2g"
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
