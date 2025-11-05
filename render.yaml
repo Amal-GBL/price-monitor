@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: price-monitor
+    env: docker
+    plan: starter    # use 'starter' or 'free' depending on your needs
+    autoDeploy: true
+    disk:
+      name: changedetection-data
+      mountPath: /datastore
+      sizeGB: 1
+    envVars:
+      - key: EMAIL_SMTP_SERVER
+        value: smtp.sendgrid.net
+      - key: EMAIL_SMTP_PORT
+        value: 587
+      - key: EMAIL_SMTP_USERNAME
+        value: apikey
+      - key: EMAIL_SMTP_PASSWORD
+        sync: false   # set manually in Render dashboard
+      - key: EMAIL_FROM_ADDRESS
+        value: amal.bobby@goatbrandlabs.com
+      - key: TIMEZONE
+        value: Asia/Kolkata
+      - key: USE_PLAYWRIGHT
+        value: "true"
+      - key: FETCH_BACKEND
+        value: playwright
+      - key: PLAYWRIGHT_DRIVER_URL
+        value: ws://browserless:3000/
+    dockerComposeFilePath: docker-compose.yml
+
