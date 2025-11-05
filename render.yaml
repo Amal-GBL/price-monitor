@@ -27,5 +27,11 @@ services:
         value: playwright
       - key: PLAYWRIGHT_DRIVER_URL
         value: ws://browserless:3000/
-    dockerComposeFilePath: docker-compose.yml
+
+  - type: web
+    name: browserless
+    env: docker
+    plan: free
+    autoDeploy: true
+    dockerfilePath: ./browserless.Dockerfile
 
